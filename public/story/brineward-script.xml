@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<brinewardScript version="1">
+  <!--
+    Brineward: Again — Live Story Source of Truth
+    Loaded at runtime via relative fetch ("./story/brineward-script.xml", cache: "no-store").
+    Edit any text below and reload the game to see changes immediately.
+    Keep id, order, and tier attributes intact so mechanical logic stays bound.
+  -->
+
+  <intro
+    kicker="Cursed-Ship Time-Loop RPG"
+    button="Wake in the Bilge"
+    image="./assets/brineward_intro_reef.jpg"
+    imageAlt="The cursed tall ship Brineward pitching toward a jagged black reef under bioluminescent cyan sea spray"
+  >
+    <title>Brineward: Again</title>
+    <body order="1">You stowed away aboard the Brineward, a cursed barque doomed by the sea god to repeat its sinking upon the black reef. Every time the hull goes under, every other sailor wakes with their memory washed clean.</body>
+    <body order="2">Only you remember the freezing brine, the iron keel chain, and the orders shouted too late. Split your Focus across work and study, claim Chronicle Oaths, and climb from hidden stowaway to Ship’s Master to shatter the loop.</body>
+  </intro>
+
+  <actions>
+    <action id="bilge_hand">
+      <flavor tier="1">Scrubbing salt rot out of sight so the bosun ignores the missing manifest entry.</flavor>
+      <flavor tier="2">The quartermaster tosses dry boots by your bunk and stops asking which port you slipped aboard from.</flavor>
+      <flavor tier="3">You catch hairline hull weep before the carpenter hears it—and find old tallies scratched by your own hand.</flavor>
+    </action>
+
+    <action id="rigging_hand">
+      <flavor tier="1">Tying storm knots high in the shrouds from muscle memory the watch crew mistakes for luck.</flavor>
+      <flavor tier="2">Topmen clear the footropes when squalls roll in; your hands reef canvas three breaths before the whistle.</flavor>
+      <flavor tier="3">From the mainmast crosstrees you watch the same black shoal rise on the horizon like a waiting jaw.</flavor>
+    </action>
+
+    <action id="bell_diver">
+      <flavor tier="1">Descending beneath the keel in a leaking iron bell to inspect the cursed anchor chain.</flavor>
+      <flavor tier="2">Down in green lantern gloom, chalk marks along the copper sheathing match the rhythm of your own knuckles.</flavor>
+      <flavor tier="3">The sea god’s shackle hums beneath the rudder post, waiting for a diver bold enough to draw the pin.</flavor>
+    </action>
+
+    <action id="ships_master">
+      <flavor tier="1">Claiming the wheelhouse lantern to steer past the reef before the sinking repeats.</flavor>
+      <flavor tier="2">Even the stone-faced mates trim the yards on your order, setting aside the captain’s fog-blind charts.</flavor>
+      <flavor tier="3">With oaths unbroken and the rudder answering true, you carve a living wake straight past the sea god’s snare.</flavor>
+    </action>
+
+    <action id="seamanship">
+      <flavor tier="1">Mouthing the bosun’s calls while coiling wet hemp until every deck command feels secondhand.</flavor>
+      <flavor tier="2">Reading wind shifts in the oak ribs before the officer of the watch lifts his spyglass.</flavor>
+      <flavor tier="3">Knowing every block, brace, and weeping seam aboard the Brineward better than the shipwright who launched her.</flavor>
+    </action>
+
+    <action id="chart_reading">
+      <flavor tier="1">Tracing stolen coastal charts by tallow stub to mark where the hull takes on water each crossing.</flavor>
+      <flavor tier="2">Cross-checking soundings against remembered wrecks buys the crew precious years clear of the shoals.</flavor>
+      <flavor tier="3">Folding the sea god’s blind currents into marginal notes stretches the Brineward’s doomed span by years.</flavor>
+    </action>
+
+    <action id="tide_lore">
+      <flavor tier="1">Listening to drowned superstitions whispered in the fo’c’sle about bells that ring under calm water.</flavor>
+      <flavor tier="2">Piecing together the half-erased oath carved beneath the figurehead—salt binds memory to whoever keeps watch.</flavor>
+      <flavor tier="3">Hearing the sea god’s bargain clearly in the undertow, turning every sinking into sharper recollection.</flavor>
+    </action>
+  </actions>
+
+  <encounters>
+    <encounter order="1" id="bilge_ledger" tier="1" trigger="Bilge Hand Lv 2">
+      <title>The Bosun's Ledger</title>
+      <prompt>The bosun corners you beside the sump pump with a blank manifest page. He smells harbor mud on your coat and waits for your answer.</prompt>
+      <choice
+        id="bilge_ledger_starter"
+        order="1"
+        branch="Unaligned"
+        requires="None"
+        reward="+12% Work XP permanently"
+        perkName="Quiet Berth"
+      >
+        <label>Offer half your tallow ration and keep scrubbing</label>
+        <outcome>He pockets the tallow, scribbles a name in the margin, and leaves you a quiet berth.</outcome>
+      </choice>
+      <choice
+        id="bilge_ledger_brig"
+        order="2"
+        branch="Stowaway Path"
+        requires="Bilge Hand Lv 2"
+        reward="+15% Work XP · Unlocks Stowaway Auto-Restore Focus"
+        perkName="Stowaway's Instinct"
+      >
+        <label>Fade behind the ballast ribs before he counts heads</label>
+        <outcome>You vanish into the hull timber like smoke; the ship itself begins keeping your secrets.</outcome>
+      </choice>
+      <choice
+        id="bilge_ledger_deck"
+        order="3"
+        branch="Quarterdeck Path"
+        requires="Seamanship Lv 2"
+        reward="+12% Work XP · Unlocks Quarterdeck Path (+1 Focus cap)"
+        perkName="Bosun's Favor"
+      >
+        <label>Step forward and recite the watch roster from memory</label>
+        <outcome>The bosun’s knuckles whiten around his quill as a nameless stowaway recites the entire watch roster verbatim—before he uneasily signs your name above the line.</outcome>
+      </choice>
+    </encounter>
+
+    <encounter order="2" id="salt_compass" tier="1" trigger="Age 25">
+      <title>The Salt-Rimed Compass</title>
+      <prompt>Wedged behind a spare binnacle lies a brass compass whose needle ignores north. It trembles steadily toward the keel beneath your boots.</prompt>
+      <choice
+        id="salt_compass_starter"
+        order="1"
+        branch="Unaligned"
+        requires="None"
+        reward="+15% Gold permanently"
+        perkName="Steady Bearings"
+      >
+        <label>Trade its spare brass bevels with the sailmaker</label>
+        <outcome>You pocket honest silver and keep the compass’s odd bearing tucked in your coat.</outcome>
+      </choice>
+      <choice
+        id="salt_compass_brig"
+        order="2"
+        branch="Stowaway Path"
+        requires="Bilge Hand Lv 2"
+        reward="+22% Gold permanently"
+        perkName="Smuggler's Cut"
+      >
+        <label>Stash the compass beneath a loose brig floorboard</label>
+        <outcome>You build a dry smuggler’s nook beside the brig bars where lost coin gathers fast.</outcome>
+      </choice>
+      <choice
+        id="salt_compass_deck"
+        order="3"
+        branch="Quarterdeck Path"
+        requires="Seamanship Lv 2"
+        reward="+22% Gold permanently"
+        perkName="Officer's Ledger"
+      >
+        <label>Deliver the compass straight to the officer of the watch</label>
+        <outcome>The watch officer remembers your honesty and grants you a quarterdeck pay share.</outcome>
+      </choice>
+    </encounter>
+
+    <encounter order="3" id="shroud_whispers" tier="2" trigger="Seamanship Lv 4">
+      <title>Whispers in the Shrouds</title>
+      <prompt>During a midnight squall, the rigging hums with voices repeating orders from past sinkings. Nobody else on watch hears a syllable.</prompt>
+      <choice
+        id="shroud_whispers_starter"
+        order="1"
+        branch="Unaligned"
+        requires="None"
+        reward="+12% all bar speed permanently"
+        perkName="Storm-Tested Grip"
+      >
+        <label>Tie yourself off and log the wind’s cadence</label>
+        <outcome>You steady your breathing against the gale, locking the deck rhythm into bone.</outcome>
+      </choice>
+      <choice
+        id="shroud_whispers_deck"
+        order="2"
+        branch="Quarterdeck Path"
+        requires="1 Quarterdeck Path memory · Rigging Hand Lv 3"
+        reward="+18% all bar speed permanently"
+        perkName="Eye of the Squall"
+      >
+        <label>Haul the topsail brace ahead of the bosun’s whistle</label>
+        <outcome>The whole deck moves on your call before the squall can split a single sail.</outcome>
+      </choice>
+      <choice
+        id="shroud_whispers_reef"
+        order="3"
+        branch="Reef Path"
+        requires="Chart Reading Lv 3"
+        reward="+15% all speed · Unlocks Reef Path (+25% Echoes &amp; +15% Mastery)"
+        perkName="Tide-Bound Recall"
+      >
+        <label>Trace the drowned reef cadence across your charts</label>
+        <outcome>The whispering rigging aligns with your soundings—you hear the reef long before it rises.</outcome>
+      </choice>
+    </encounter>
+
+    <encounter order="4" id="purser_strongbox" tier="2" trigger="250 Gold earned">
+      <title>The Purser's Strongbox</title>
+      <prompt>Counting coin after watch, you find the purser’s strongbox unlatched with the ship’s real charter inside. Bootsteps climb the companionway.</prompt>
+      <choice
+        id="purser_strongbox_starter"
+        order="1"
+        branch="Unaligned"
+        requires="None"
+        reward="+18% Gold permanently"
+        perkName="Quartermaster's Cut"
+      >
+        <label>Latch the lid and claim an honest finder’s share</label>
+        <outcome>Grateful you spared him the captain’s wrath, the purser raises your share of every haul.</outcome>
+      </choice>
+      <choice
+        id="purser_strongbox_brig"
+        order="2"
+        branch="Stowaway Path"
+        requires="1 Stowaway Path memory · Bilge Hand Lv 4"
+        reward="+25% Gold · +10% Work XP permanently"
+        perkName="Unseen Hand"
+      >
+        <label>Lift the duplicate brig key and blot out your berth line</label>
+        <outcome>You move between decks like an unlisted passenger who owns every lock below waterline.</outcome>
+      </choice>
+      <choice
+        id="purser_strongbox_reef"
+        order="3"
+        branch="Reef Path"
+        requires="1 Reef Path memory · Chart Reading Lv 3"
+        reward="+2.5 Max Age · +20% Gold permanently"
+        perkName="Sunken Charting"
+      >
+        <label>Memorize the captain’s sealed shoal soundings</label>
+        <outcome>Every black reef tooth is mapped in your skull now, stretching each crossing past its doom.</outcome>
+      </choice>
+    </encounter>
+
+    <encounter order="5" id="chained_keel" tier="3" trigger="Bell Diver Lv 1">
+      <title>The Chained Keel</title>
+      <prompt>Six fathoms below the hull, a black iron chain binds the Brineward’s keel to the dark below. Every link bears a tally scratch you recognize.</prompt>
+      <choice
+        id="chained_keel_starter"
+        order="1"
+        branch="Unaligned"
+        requires="None"
+        reward="+3.0 Max Age · +15% Gold permanently"
+        perkName="Keel-Iron Oath"
+      >
+        <label>Grease the bell winch and log the shackle depth</label>
+        <outcome>You map the lock’s pins before the air sours, lengthening voyages and rich salvage hauls.</outcome>
+      </choice>
+      <choice
+        id="chained_keel_brig"
+        order="2"
+        branch="Stowaway Path"
+        requires="2 Stowaway Path memories · Bell Diver Lv 3"
+        reward="+4.0 Max Age · +15% Work XP permanently"
+        perkName="Hollow Hull Oath"
+      >
+        <label>File a hidden release notch inside the hull-side pin</label>
+        <outcome>Nobody topside knows you have already sabotaged the sea god’s grip from below.</outcome>
+      </choice>
+      <choice
+        id="chained_keel_reef"
+        order="3"
+        branch="Reef Path"
+        requires="2 Reef Path memories · Bell Diver Lv 3"
+        reward="+5.0 Max Age · +20% Gold permanently"
+        perkName="Shackle-Breaker's Oath"
+      >
+        <label>Press your ear to the humming iron shackle and answer</label>
+        <outcome>The deep chain vibrates with every past wreck; you hear the exact instant it can break.</outcome>
+      </choice>
+    </encounter>
+
+    <encounter order="6" id="reef_lantern" tier="3" trigger="Age 45">
+      <title>Lantern on the Reef</title>
+      <prompt>Through sleet and salt spray, a lone amber lantern burns on the black reef dead ahead. The helmsman stares right through it as if blind.</prompt>
+      <choice
+        id="reef_lantern_starter"
+        order="1"
+        branch="Unaligned"
+        requires="None"
+        reward="+20% Oath Echoes on Rewind permanently"
+        perkName="Watchkeeper's Vow"
+      >
+        <label>Trim the binnacle lamp and burn the bearing into memory</label>
+        <outcome>You lock the reef’s silhouette into recall so future sinkings yield sharper echoes.</outcome>
+      </choice>
+      <choice
+        id="reef_lantern_deck"
+        order="2"
+        branch="Quarterdeck Path"
+        requires="2 Quarterdeck Path memories · Tide Lore Lv 3"
+        reward="+1 Focus cap · +20% Work XP permanently"
+        perkName="Helmsman's Mandate"
+      >
+        <label>Rally the watch officers to seize the spokes together</label>
+        <outcome>At eight bells the mates stand behind your shoulder—ready to turn the ship on your word.</outcome>
+      </choice>
+      <choice
+        id="reef_lantern_reef"
+        order="3"
+        branch="Reef Path"
+        requires="2 Reef Path memories · Tide Lore Lv 3"
+        reward="+35% Oath Echoes · +3.0 Max Age permanently"
+        perkName="Tide-Caller's Vow"
+      >
+        <label>Toll the ship’s bell in answer to the reef’s undertow</label>
+        <outcome>The sea god’s bargain rings clear across the dark swells—every echo doubles in clarity.</outcome>
+      </choice>
+    </encounter>
+  </encounters>
+
+  <endings>
+    <ending
+      order="1"
+      id="break_the_curse"
+      route="Flagship"
+      kicker="Ending I · Flagship Route"
+      button="Break the Curse"
+      image="./assets/brineward_curse_broken.jpg"
+      imageAlt="The Brineward sailing free past shattered reef chains across open stormy seas with a blazing brass wheelhouse lantern"
+      requirements="Ship's Master Lv 8, Tide Lore Lv 5, 3 Chronicle Oaths, 2 Reef Path memories"
+    >
+      <title>Break the Curse</title>
+      <epilogue order="1">Beneath the blazing brass lantern of the wheelhouse, you haul the helm hard over at the exact heartbeat you memorized across every drowned life. With a thunderous crack, the sea god’s black reef chains snap and sink into the glowing wake.</epilogue>
+      <epilogue order="2">The crew looks up in hushed awe as the Brineward clears the shoals into uncharted open water. No longer a nameless bilge stowaway, you sail out of legend as the captain who outlived the ocean itself—and the most feared master ever to command a deck.</epilogue>
+    </ending>
+
+    <ending
+      order="2"
+      id="ghost_in_the_brig"
+      route="Stowaway Path"
+      kicker="Ending II · Stowaway Path"
+      button="Claim Ending: Ghost in the Brig"
+      image="./assets/brineward_intro_reef.jpg"
+      imageAlt="The shadowed bilge and reef-lit decks of the cursed Brineward"
+      requirements="Age 48.0, Bilge Hand Lv 6, 3 Stowaway Path memories, Ship's Master never worked this life"
+    >
+      <title>Ghost in the Brig</title>
+      <epilogue order="1">You never once set foot in the wheelhouse, nor asked any officer for a berth. Instead, you lived thirty years in the keel shadows, loosening pins, sealing leaks, and steering the ship’s fate through quiet sabotage.</epilogue>
+      <epilogue order="2">When the Brineward finally glides past the black shoal untouched, the captain swears a blessing saved them—never realizing a phantom in the bilge rewrote every plank of their voyage.</epilogue>
+    </ending>
+
+    <ending
+      order="3"
+      id="mutiny_at_eight_bells"
+      route="Quarterdeck Path"
+      kicker="Ending III · Quarterdeck Path"
+      button="Claim Ending: Mutiny at Eight Bells"
+      image="./assets/brineward_curse_broken.jpg"
+      imageAlt="The Brineward turning hard clear of the reef under a new captain"
+      requirements="Ship's Master Lv 5, Rigging Hand Lv 6, 3 Quarterdeck Path memories, 600 Gold held"
+    >
+      <title>Mutiny at Eight Bells</title>
+      <epilogue order="1">At the eighth stroke of the ship’s bell, not a single hand reaches for the old captain’s cutlass. Topmen, boatswain, and watch officers alike turn to your whistle, backed by six hundred sovereigns of crew coin and years of hard-won trust.</epilogue>
+      <epilogue order="2">You lock the fog-blind charts inside the cabin, bring the yards hard around, and take the Brineward under a new flag that answers to no god beneath the waves.</epilogue>
+    </ending>
+
+    <ending
+      order="4"
+      id="cartographer_drowned_shoals"
+      route="Reef Path"
+      kicker="Ending IV · Reef Path"
+      button="Claim Ending: Cartographer of Drowned Shoals"
+      image="./assets/brineward_intro_reef.jpg"
+      imageAlt="Bioluminescent currents sweeping around jagged black reef spires"
+      requirements="Chart Reading Lv 8, Tide Lore Lv 4, 2 Reef Path memories"
+    >
+      <title>Cartographer of Drowned Shoals</title>
+      <epilogue order="1">Every sunken spire, blind eddy, and false tide has been inked into your vellum folio across countless crossings. You hand the finished chart to the helmsman without raising your voice.</epilogue>
+      <epilogue order="2">Following your margins to the fathom, the Brineward threads an impossible channel no vessel has ever survived—turning the sea god’s hunting ground into an open trade lane.</epilogue>
+    </ending>
+
+    <ending
+      order="5"
+      id="brass_bell_covenant"
+      route="Deep Sea"
+      kicker="Ending V · Deep Sea Route"
+      button="Claim Ending: Brass Bell Covenant"
+      image="./assets/brineward_intro_reef.jpg"
+      imageAlt="The Brineward above bioluminescent abyssal swells"
+      requirements="Bell Diver Lv 7, Tide Lore Lv 5, 1,200 Gold held"
+    >
+      <title>Brass Bell Covenant</title>
+      <epilogue order="1">With twelve hundred gold pieces weighted in an iron coffer, you descend in the diving bell one last time—not to fight the sea god’s chain, but to pay the forgotten toll in full.</epilogue>
+      <epilogue order="2">The black shackle unclasps with a resonant chime that shakes the keel. When the winch hauls you up into rain and lantern light, the reef behind the stern has already sunk beneath calm water.</epilogue>
+    </ending>
+
+    <ending
+      order="6"
+      id="unbroken_stowaway"
+      route="Challenge"
+      kicker="Ending VI · Challenge Route"
+      button="Claim Ending: Unbroken Stowaway"
+      image="./assets/brineward_curse_broken.jpg"
+      imageAlt="The Brineward sailing onward through stormy dusk"
+      requirements="Age 58.0, 0 Ship's Locker gear bought this life, 2 Stowaway Path memories"
+    >
+      <title>Unbroken Stowaway</title>
+      <epilogue order="1">You refused every bribed favor, spare bell, and locker shortcut the ship’s purser dangled this crossing. With nothing but bare hands, iron patience, and memory carved into bone, you endured to the very brink of the wreck.</epilogue>
+      <epilogue order="2">Even the abyssal tide yields respect to a mortal who never once borrowed its power—and leaves the Brineward free to pass.</epilogue>
+    </ending>
+
+    <ending
+      order="7"
+      id="harbor_barons_ransom"
+      route="Gold"
+      kicker="Ending VII · Gold Route"
+      button="Claim Ending: Harbor Baron's Ransom"
+      image="./assets/brineward_curse_broken.jpg"
+      imageAlt="The Brineward cutting cleanly toward open golden horizon"
+      requirements="2,500 Gold held, Rigging Hand Lv 5, 2 Quarterdeck Path memories"
+    >
+      <title>Harbor Baron's Ransom</title>
+      <epilogue order="1">Two thousand five hundred gold coins sit stacked in dry cedar chests beneath your hammock—enough to buy the Brineward, her charter, and the harbor magistrate twice over.</epilogue>
+      <epilogue order="2">When the reef mist parts at dawn, you buy out the cursed cargo contract before the watch changes, steering a freshly christened vessel straight toward the richest ports on earth.</epilogue>
+    </ending>
+
+    <ending
+      order="8"
+      id="the_quiet_manifest"
+      route="Balanced"
+      kicker="Ending VIII · Balanced Route"
+      button="Claim Ending: The Quiet Manifest"
+      image="./assets/brineward_curse_broken.jpg"
+      imageAlt="The Brineward gliding into calm illuminated waters"
+      requirements="1 Stowaway Path memory, 1 Quarterdeck Path memory, 1 Reef Path memory, Seamanship Lv 6"
+    >
+      <title>The Quiet Manifest</title>
+      <epilogue order="1">Shadow of the brig, voice on the quarterdeck, listener to the reef—you walked all three currents without losing yourself to any single one.</epilogue>
+      <epilogue order="2">When you pen your true name neatly at the top of the ship’s manifest, the ink stays dry even in the storm, and the Brineward sails cleanly past her old grave.</epilogue>
+    </ending>
+
+    <ending
+      order="9"
+      id="salt_turned_oracle"
+      route="Endurance"
+      kicker="Ending IX · Endurance Route"
+      button="Claim Ending: Salt-Turned Oracle"
+      image="./assets/brineward_intro_reef.jpg"
+      imageAlt="Ancient storm swells glowing with cyan tide-light around the Brineward"
+      requirements="Age 75.0, Chart Reading Lv 4, Salt-Hardened Lungs Rank 1, Tide Lore Lv 6"
+    >
+      <title>Salt-Turned Oracle</title>
+      <epilogue order="1">Seventy-five years aboard one doomed ship should have turned any sailor to driftwood. Instead, your lungs drank the salt gale and your eyes learned to read decades of tide before a single cloud formed.</epilogue>
+      <epilogue order="2">By the time the Brineward reaches the reef, the curse itself has grown old and brittle—shattering against a voyager who simply refused to drown.</epilogue>
+    </ending>
+
+    <ending
+      order="10"
+      id="sovereign_of_every_wreck"
+      route="Completionist"
+      kicker="Ending X · Completionist Route"
+      button="Claim Ending: Sovereign of Every Wreck"
+      image="./assets/brineward_curse_broken.jpg"
+      imageAlt="The Brineward triumphant beyond shattered reef chains under golden storm clouds"
+      requirements="6 other endings unlocked, 4 Chronicle Oaths, Ship's Master Lv 10"
+    >
+      <title>Sovereign of Every Wreck</title>
+      <epilogue order="1">You have lived every deck, bribed every shadow, charted every sunken tooth, and outlasted every tide the sea god could conjure. Not one secret of the Brineward remains unmastered.</epilogue>
+      <epilogue order="2">From every port on the rim of the world, sailors whisper of the black-sailed barque that cannot sink—and the immortal captain who stepped out of its bilge to rule the open sea.</epilogue>
+    </ending>
+  </endings>
+</brinewardScript>
