@@ -32,6 +32,31 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify dist output
+        run: |
+          MISSING=0
+          for f in \
+            dist/index.html \
+            dist/hello-world/index.html \
+            dist/hacking_wars/index.html \
+            dist/shelter_war/index.html \
+            dist/sprite_forge/index.html \
+            dist/mammoth_lake/index.html \
+            dist/brineward_again/index.html \
+            dist/brineward_again/story/brineward-script.xml \
+            dist/brineward_again/assets/brineward_intro_reef.jpg \
+            dist/brineward_again/assets/brineward_curse_broken.jpg
+          do
+            if [ ! -f "$f" ]; then
+              echo "Missing required build output: $f"
+              MISSING=1
+            fi
+          done
+          if [ "$MISSING" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All required dist/ files verified."
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

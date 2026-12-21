@@ -17,7 +17,7 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": [
-    "brineward_again/src/**/*.ts",
-    "brineward_again/src/**/*.tsx"
+    "games/brineward_again/src/**/*.ts",
+    "games/brineward_again/src/**/*.tsx"
   ]
 }
